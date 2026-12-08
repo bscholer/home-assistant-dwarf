@@ -179,7 +179,7 @@ instead of `dwarf3.goto`, and the card type is `custom:dwarf-card` instead of `c
   forwards port 554 (so the relay needs the host network, as the app does). In read-only mode it comes straight from the scope, and
   only plays while the DWARFLAB app has the camera running, since nothing here can Prepare. The scope only streams after **Prepare**.
   The tele stream waits for a keyframe, so it can take up to about 40 s to start.
-- The brand images in `custom_components/dwarf/brand/` belong to DWARFLAB, and this project is not affiliated with them.
-  The MIT license covers the code.
+- The DWARF 3 name and the brand images in `custom_components/dwarf/brand/` belong to DWARFLAB, and this project is not affiliated with them.
+  The MIT license covers the code, not those images.
 
 MIT, see `LICENSE`.
