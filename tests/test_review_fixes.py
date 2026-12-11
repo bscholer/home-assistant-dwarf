@@ -8,7 +8,6 @@ from homeassistant.helpers.service_info.dhcp import DhcpServiceInfo
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
 
-from custom_components.dwarf.card import CARD_URL, LOCAL_CARD_URL
 from custom_components.dwarf.const import CONF_TOKEN, DOMAIN
 
 from .test_card import _ours, _resources
@@ -95,7 +94,6 @@ async def test_the_card_is_back_when_a_scope_is_added_again(hass: HomeAssistant,
     assert _ours(resources) == [], "taken away with the last scope"
     await setup(hass)
     assert len(_ours(resources)) == 1, "and back without a restart"
-    assert CARD_URL and LOCAL_CARD_URL
 
 
 async def test_diagnostics_do_not_show_the_mac(hass: HomeAssistant, aioclient_mock, monkeypatch):
@@ -147,16 +145,16 @@ async def test_two_entries_starting_together_set_the_card_up_once(hass: HomeAssi
 
     await _resources(hass)
     calls = []
-    original = card._install
+    original = card._version
 
-    def counting(www):
+    def counting():
         calls.append(1)
-        return original(www)
+        return original()
 
-    card._install = counting
+    card._version = counting
     try:
         await asyncio.gather(card.async_setup_card(hass), card.async_setup_card(hass))
     finally:
-        card._install = original
+        card._version = original
     assert len(calls) == 2, "both ran, one after the other"
     assert len(_ours(hass.data["lovelace"].resources)) == 1
