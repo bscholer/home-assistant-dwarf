@@ -13,6 +13,7 @@ from homeassistant.const import CONF_HOST, CONF_PORT
 from homeassistant.core import callback
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers.selector import TextSelector, TextSelectorConfig, TextSelectorType
 from homeassistant.helpers.service_info.dhcp import DhcpServiceInfo
 
 from . import app_setup
@@ -34,6 +35,8 @@ from .const import (
 )
 from .coordinator import Dwarf3ConfigEntry
 from .direct import ScopeDirectClient, ScopeUnreachable
+
+TOKEN_SELECTOR = TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD))
 
 
 class Dwarf3ConfigFlow(ConfigFlow, domain=DOMAIN):
@@ -235,7 +238,7 @@ class Dwarf3ConfigFlow(ConfigFlow, domain=DOMAIN):
             {
                 vol.Required(CONF_HOST, default=(user_input or {}).get(CONF_HOST) or local or vol.UNDEFINED): str,
                 vol.Required(CONF_PORT, default=DEFAULT_PORT): vol.All(int, vol.Range(min=1, max=65535)),
-                vol.Optional(CONF_TOKEN): str,
+                vol.Optional(CONF_TOKEN): TOKEN_SELECTOR,
             }
         )
         return self.async_show_form(step_id="relay_manual", data_schema=schema, errors=errors)
@@ -335,7 +338,7 @@ class Dwarf3ConfigFlow(ConfigFlow, domain=DOMAIN):
             else:
                 return self.async_update_reload_and_abort(entry, data_updates={CONF_TOKEN: token})
         return self.async_show_form(
-            step_id="reauth_confirm", data_schema=vol.Schema({vol.Required(CONF_TOKEN): str}), errors=errors
+            step_id="reauth_confirm", data_schema=vol.Schema({vol.Required(CONF_TOKEN): TOKEN_SELECTOR}), errors=errors
         )
 
     @staticmethod

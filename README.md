@@ -92,9 +92,8 @@ device_id: <optional, the first DWARF 3 is used when left out>
 theme: auto  # or light, dark. auto follows Home Assistant
 ```
 
-The integration keeps a copy of the card in `config/www/dwarf` and adds it to your dashboard resources, so it loads even
-while Home Assistant is still starting. It removes both when you delete the last DWARF 3. After an update, reload the page if the
-card looks old. The card uses the Barlow font (SIL Open Font License, in `frontend/fonts`).
+The integration serves the card itself and adds it to your dashboard resources. It removes that resource when you delete the
+last DWARF 3. If the card is missing right after a restart, or looks old after an update, reload the page. The card uses the Barlow font (SIL Open Font License, in `frontend/fonts`).
 
 ## If something looks wrong
 
